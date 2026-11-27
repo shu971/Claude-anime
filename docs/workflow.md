@@ -118,6 +118,8 @@ index.html         importmap で three をリポジトリ直下の node_modules 
 - 読点（、）を入れすぎると読みがゆっくりになる。読点は意味の切れ目にだけ入れると、間が自然になる（ユーザーの感想）。
 - 声が本人にかなり似ているぶん、イントネーションがおかしいと「不気味の谷」のように気になる。制作前に必ず音声を聞いてもらう（CLAUDE.md「1. 進め方」）。
 - つないで無音を詰める：`python tools/narration.py join narration.mp3 chunk_01.mp3 chunk_02.mp3 ...`（0.3秒以上の無音を0.12秒に。先頭と末尾も落とす）
+- 文字起こし：`python tools/words.py in.wav words.json`。字幕の時刻はキーワードから：`python tools/subs_from_keys.py words.json keys.json subs.json`
+- ジェットカット（ユーザーが「ちょうどいい」と言った切り方）：`python tools/jetcut.py in.wav out.wav`。-50dB 未満が0.15秒以上続く無音だけを切り、前に0.06秒・後に0.04秒の余白を残す。0.15秒未満の無音（小さい「っ」の詰まりなど）は触らない。切った区間が必ずしきい値未満だったかを最後に表示する。入力は WAV（MP3 は ffmpeg で変換してから）。
 - タイミング：MCP の生成結果には文字ごとの時刻が付かない。今は faster-whisper で文字起こしして align.py で台本と照合する（「Claude Code」は「クロードコード」と認識されるので、その行の開始は手で補う）。
 
 ## 4. 加工済みナレーションへの差し替え
