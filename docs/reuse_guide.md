@@ -1,0 +1,29 @@
+# 流用ガイド（3Dの部品をどの回から持ってくるか）
+
+2026-11-29 にユーザーが挙げた「好みに合う回」の一覧。**最初に見る場所であって、ここだけに限定しない。** 合うものがなく、ほかの回にありそうなら探してよい。仕上がりの質はこれまでと変えない。
+
+- 流用してよい：キャラ、場所（セット）、小物、3Dの関数。場面やカメラもポイント使いなら可（判断は任されている）。
+- 避ける：カメラワークまで同じ場面を丸ごと使うこと。
+- `works/` はコミットしないので、このPCにしかない。ファイルが無ければ、雛形か別の回を使う。
+- 全文は読まず、下の行の前後だけを `sed -n` で読む。行番号は 2026-11-29 のもの。ずれていたら関数名で探す。
+
+## 優先して見る場所
+
+| 部品 | 場所 | 関数（行） | メモ |
+|---|---|---|---|
+| オフィス | `templates/3d/scene.js` | `buildWorld`（126） | 各回の `assemble.py` がここから組み立てる。雛形のままで十分 |
+| 自分の机のモニターを隠す | `works/cli/build/part_stage.js` | `hideMyMonitor`（145） | モニターの有無は回によって違う。場面に合わせて選ぶ |
+| ちび人間キャラ | `templates/3d/scene.js` | `makePerson`（423）、`resetPose`（491）、`walk`（511）、`sit`（550） | 配役は各回の `buildCast`。例は cli（92） |
+| 座る・タイピング | `works/cli/build/part_stage.js` | `typingP`（146）、`sitAt`（147） | |
+| **AIくん（標準）** | `works/cli/build/part_stage.js` | `botFace`（23）、`makeBot`（32）、`poseBot`（45） | 表情は normal / happy / blink。wow / stop が要るときは `works/cloudbrowser/build/part_stage.js`（24・35・54） |
+| AIくん以外のロボット | `works/cli/build/part_stage.js` | `makeRobot`（53）、`poseRobot`（67） | シェルさん、GitHub CLIさん |
+| 受付 | `works/cli/build/part_stage.js` | `buildLocations`（108） | |
+| 部屋（寝室・家） | `works/goal/build/part_stage.js` | `nightSky`（123）、`daySky`（124）、`buildRoom`（125）、`lieInBed`（249） | 部屋はよい。**この回の AIキャラ（`makeBot`）は使わない** |
+| サイバー空間（一番の好み） | `works/github/scene.js` | `buildWorld`（117）、`buildPost`（368） | GitHub入門。夜の床グリッドとネオンの3D地図 |
+| サイバー空間（次点） | `works/cpugpu/build/scene.js` | `neon space` の節（47〜63） | CPUとGPUの回。チップは 64〜 |
+| 中央文字と字幕の一本化 | `works/cli/build/part_stage.js` | `HERO`（6）、`hero`（227）、`subAt`（264）、`subtitle`（265） | CLAUDE.md「7. 字幕」 |
+
+全体の見本：`works/cli`。オフィスの参考は、ほかに `works/cloudbrowser`、`works/grillme/office`。
+
+## 使わないもの
+- `works/goal` と `works/musemail` の AIキャラ（`botFace`・`makeBot`・`poseBot`）。その回だけの特別なキャラ。
