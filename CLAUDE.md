@@ -7,6 +7,7 @@
 - 制作手順の詳細 → [docs/workflow.md](docs/workflow.md)
 - 参考にした記事の要点 → [docs/references.md](docs/references.md)
 - 3Dのキャラ・場所などをどの回から流用するか（優先して見る場所。限定ではない）→ [docs/reuse_guide.md](docs/reuse_guide.md)
+- 使い回す 3D の部品（AIくん、マスコット、セット）→ [templates/parts/README.md](templates/parts/README.md)
 - 雛形 → `templates/3d/`（three.js・正方形）、`templates/voicevox/`、`templates/remotion/`（縦型UI）
 - 道具 → `tools/`（拍の分析、コンタクトシート、1コマの飛び検出、効果音のピーク測定）
 

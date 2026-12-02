@@ -7,6 +7,8 @@
 - `works/` はコミットしないので、このPCにしかない。ファイルが無ければ、雛形か別の回を使う。
 - 全文は読まず、下の行の前後だけを `sed -n` で読む。行番号は 2026-11-29 のもの。ずれていたら関数名で探す。
 
+**まず [templates/parts](../templates/parts/README.md) を見る**（2026-12-02 に、よく使う部品をここに切り出してコミットした。AIくん、データベースさん、ファイルストレージさん、ノートPC、サイバー空間、浮かぶ台、ブースとレールなど）。下の表は、parts に無いものや、元の使い方を確かめたいときに見る。
+
 ## 優先して見る場所
 
 | 部品 | 場所 | 関数（行） | メモ |
@@ -21,6 +23,7 @@
 | 部屋（寝室・家） | `works/goal/build/part_stage.js` | `nightSky`（123）、`daySky`（124）、`buildRoom`（125）、`lieInBed`（249） | 部屋はよい。**この回の AIキャラ（`makeBot`）は使わない** |
 | サイバー空間（一番の好み） | `works/github/scene.js` | `buildWorld`（117）、`buildPost`（368） | GitHub入門。夜の床グリッドとネオンの3D地図 |
 | サイバー空間（次点） | `works/cpugpu/build/scene.js` | `neon space` の節（47〜63） | CPUとGPUの回。チップは 64〜 |
+| 作業机・紙の山・引き出し・レール | `works/context/build/part_stage.js` | `botFace`（13、dizzy / blank / wow つき）、`PILES`（98）、`buildLocations`（108）、`setPiles`（174） | 2026-11-30 追加。まだ感想待ちで、好みに入ったわけではない |
 | 中央文字と字幕の一本化 | `works/cli/build/part_stage.js` | `HERO`（6）、`hero`（227）、`subAt`（264）、`subtitle`（265） | CLAUDE.md「7. 字幕」 |
 
 全体の見本：`works/cli`。オフィスの参考は、ほかに `works/cloudbrowser`、`works/grillme/office`。

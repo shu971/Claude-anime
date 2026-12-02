@@ -39,11 +39,13 @@ if errs:
     print("\n".join(errs[:5]))
     sys.exit(f"FAIL works/{work}/build/stills.log")
 S, C = 432, 5
-im = Image.new("RGB", (C * S, (len(times) + C - 1) // C * S), "black")
+w0, h0 = Image.open(os.path.join(B, "stills", f"{mode}_t{times[0]}.jpg")).size
+SH = round(S * h0 / w0)  # 縦型にも対応
+im = Image.new("RGB", (C * S, (len(times) + C - 1) // C * SH), "black")
 for i, t in enumerate(times):
-    p = Image.open(os.path.join(B, "stills", f"{mode}_t{t}.jpg")).resize((S, S))
+    p = Image.open(os.path.join(B, "stills", f"{mode}_t{t}.jpg")).resize((S, SH))
     ImageDraw.Draw(p).text((8, 8), t, fill="yellow")
-    im.paste(p, ((i % C) * S, (i // C) * S))
+    im.paste(p, ((i % C) * S, (i // C) * SH))
 out = os.path.join(B, "tiles.jpg")
 im.save(out, quality=88)
 print(f"OK works/{work}/build/tiles.jpg（{len(times)}枚）")
