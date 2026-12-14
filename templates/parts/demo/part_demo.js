@@ -1,5 +1,5 @@
 // ===== 部品の見本（templates/parts の全部品を並べる） =====
-// node render.mjs stills hq 0 1 2 3 で4枚：0 = キャラ、1 = 小物、2 = サイバー空間と浮かぶ台、3 = ブースとレール
+// node render.mjs stills hq 0 1.9 2 3 で4枚（1.1〜1.9 秒はマスコットが GSAP で出てくる途中）：0 = キャラ、1 = 小物、2 = サイバー空間と浮かぶ台、3 = ブースとレール
 const X1 = 40, X2 = 120, X3 = 200, X4 = 280, OFF = 0;
 const INK = '#1d2433', GREEN = '#16a35a', RED = '#e5484d';
 const T_ = { end: 4 }, HERO = [], SUBS = [[0, ['部品の見本']]];
@@ -26,7 +26,9 @@ function renderAt(tv) {
   // characters: AI-kun with every face, the chibi with a flat face
   FACES.forEach((f, i) => poseBot(bots[i], t, { x: X1 - 1.4 + i * 0.62, y: 0, z: 0.6, s: 1.3, face: f, raise: f === 'happy' ? 1 : 0, wide: f === 'dizzy' ? 1 : 0, type: f === 'normal' ? 1 : 0 }));
   resetPose(you, t); place(you, X1 + 4.0, 0.4, -0.3); you.face = 'flat'; you.faceMat.map = you.faces.flat;
-  [[bro, 5.0], [srv, 5.9], [app, 7.0], [db, 8.2], [fs, 9.5]].forEach(([R, x]) => { mascotPose(R, t, { face: 'happy' }); R.root.position.set(X1 + x, 0, 0); R.root.scale.setScalar(1); const F = R.kind === 'db' ? DFACES : R.kind === 'fs' ? FFACES : R.kind === 'server' ? SFACES : BFACES; R.faceMat.map = F.happy; });
+  // GSAP（templates/parts/motion.js）：マスコットが 1.1 秒から 0.1 秒おきに下から弾んで出てくる
+  const M = tlAt('mascots', (tl, S) => [0, 1, 2, 3, 4].forEach((i) => popIn(tl, S, 'm' + i, 1.1 + i * 0.1)), t);
+  [[bro, 5.0], [srv, 5.9], [app, 7.0], [db, 8.2], [fs, 9.5]].forEach(([R, x], i) => { const p = M['m' + i]; mascotPose(R, t, { face: 'happy' }); R.root.position.set(X1 + x, p.y, 0); R.root.scale.set(p.s * p.w, p.s * p.h, p.s * p.w); const F = R.kind === 'db' ? DFACES : R.kind === 'fs' ? FFACES : R.kind === 'server' ? SFACES : BFACES; R.faceMat.map = F.happy; });
   // props: half-open laptop on the palm, phone
   setLap(lap, t, { deg: 37 }); holdLap1(you, 1, lap, 0.42, 1.0, 0.24); phone.position.set(X1 + 10.6, 1.0, 0.4);
   litRoad(road, t, [[1.5, 2.5, 0, 1]]); cyber.userData.dust.position.y = -((t * 0.25) % 2);

@@ -11,6 +11,8 @@ three.js の素の JavaScript で、ビルドの仕組みはない。ファイ�
 | `ai_kun.js` | **AIくん**（標準のオレンジのロボット）。`buildBotFaces()` → `makeBot()` → 毎フレーム `poseBot()` |
 | `props.js` | データベースさん `makeDB`、ファイルストレージさん `makeFS`、サーバーさんの色違い `tintServer`、ノートPC（ふたの角度）`makeLap` / `setLap`、スマホ `makePhone`、チビキャラの真顔 `flatFaces`、ハート、汎用の写真 |
 | `sets.js` | 作業場、サイバー空間、浮かぶ台、光る道、ガラスのブースとレール、本棚、名札 |
+| `motion.js` | GSAP を時刻 t で動かす：`tlAt`（一時停止したタイムラインを seek）、`popIn`（下から弾んで出る）、`anticipate`（ため→動く）、`camPush`（カメラの寄り）。index.html の importmap に `gsap` が必要 |
+| `cyber_kit.js` | **ネオンのサイバー空間の部品**（2026-12 の Pomerado の回から。ユーザーが特に気に入った表現）：差し込み口の機器 `ckSocket`・プラグ `ckPlug`・光るケーブル `ckCable`、金属の平歯車 `ckGear`、夜のビル `ckTower`、グリッドの床 `ckGridFloor`、ネオンの縁 `ckEdges`・ガラスの箱 `ckNeonBox`。使い方の実例は `works/pomerado/build/part_stage.js`（コミット済み） |
 | `demo/` | 全部品を並べる見本（組み立て方の手本）。`assemble.py` は新しい回でもそのまま使える |
 
 **ほかに雛形 `templates/3d/scene.js` に入っているもの**（`assemble.py` が切り出して使う）

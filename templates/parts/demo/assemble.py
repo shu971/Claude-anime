@@ -38,7 +38,7 @@ boot = cut("// ---------- boot ----------", "window.ready.then(() => {").replace
     "buildTextures(); buildWorld(); buildCast(); buildPost();",
     "buildTextures(); buildWorld(); buildCast(); buildPost(); window.CUES = (typeof CUES === 'undefined' ? [] : CUES).sort((a, b) => a.t - b.t);").replace(
     "['700 40px", """['500 40px "Noto Sans JP"', '700 40px""")
-parts = [head, SEC, pre, world, shaft, dust, mascots, people, post, P("stage_lib.js"), P("ai_kun.js"), P("props.js"), P("sets.js"), P(STAGE), boot]
+parts = [head, SEC, pre, world, shaft, dust, mascots, people, post, P("stage_lib.js"), P("ai_kun.js"), P("props.js"), P("sets.js"), P("motion.js"), P("cyber_kit.js"), P(STAGE), boot]
 src = "\n\n".join(parts) + "\n"
 io.open(os.path.join(HERE, "scene.js"), "w", encoding="utf-8", newline="\n").write(src)
 print("scene.js", len(src), "chars")
