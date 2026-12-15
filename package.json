@@ -8,6 +8,7 @@
     "video:3d": "node templates/3d/render.mjs video hq"
   },
   "dependencies": {
+    "gsap": "3.15.1",
     "puppeteer-core": "23.11.1",
     "three": "0.170.0"
   }

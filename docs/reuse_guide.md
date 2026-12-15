@@ -13,6 +13,7 @@
 
 | 部品 | 場所 | 関数（行） | メモ |
 |---|---|---|---|
+| **差し込み口とプラグ（連携の表現）／金属の歯車／夜のビル（一番新しい好み）** | `templates/parts/cyber_kit.js`、実例は `works/pomerado/build/part_stage.js`（コミット済み） | `ckSocket`・`ckPlug`・`ckCable`、`ckGear`、`ckTower` | 2026-12 にユーザーが「めちゃくちゃ良い」と指定。**全部の回で使うのではなく、サイバー空間・連携（API／MCP）・処理の機械・サイトやサービスの場面が出てきたときに積極的に使う。**API・MCP・連携の話はプラグが刺さる寄りの画、処理の話は歯車の機械、サービスやサイトは夜のビルで見せる。上の 1/4 を空けた縦型の構図も実例どおり |
 | オフィス | `templates/3d/scene.js` | `buildWorld`（126） | 各回の `assemble.py` がここから組み立てる。雛形のままで十分 |
 | 自分の机のモニターを隠す | `works/cli/build/part_stage.js` | `hideMyMonitor`（145） | モニターの有無は回によって違う。場面に合わせて選ぶ |
 | ちび人間キャラ | `templates/3d/scene.js` | `makePerson`（423）、`resetPose`（491）、`walk`（511）、`sit`（550） | 配役は各回の `buildCast`。例は cli（92） |
